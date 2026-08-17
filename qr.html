@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEST — Feedback QR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    background:#111111;
+    color:#f2f2f2;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    text-align:center;
+  }
+  .eyebrow{
+    color:#ADFF2F;
+    font-size:14px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  h1{ font-size:26px; margin:0 0 24px; }
+  .logo-chip{
+    background:#ffffff;
+    padding:10px 18px;
+    border-radius:12px;
+    display:inline-block;
+    margin-bottom:16px;
+  }
+  .logo-chip img{ height:44px; width:auto; display:block; }
+  #qrcode{
+    background:#ffffff;
+    padding:20px;
+    border-radius:16px;
+    display:inline-block;
+  }
+  .url{
+    margin-top:20px;
+    color:#9a9a9a;
+    font-size:13px;
+    word-break:break-all;
+    max-width:360px;
+  }
+  button{
+    margin-top:24px;
+    background:#ADFF2F;
+    color:#0d0d0d;
+    border:none;
+    border-radius:8px;
+    padding:10px 20px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+  }
+  @media print{
+    button, .eyebrow{ display:none; }
+    body{ background:white; color:black; }
+  }
+</style>
+</head>
+<body>
+  <div class="logo-chip"><img src="logo.png" alt="NEST logo" /></div>
+  <div class="eyebrow">NEST · Discover. Become.</div>
+  <h1>Scan to share your feedback</h1>
+  <div id="qrcode"></div>
+  <div class="url" id="urlLabel"></div>
+  <button onclick="window.print()">Print this page</button>
+
+<script>
+  // Points to index.html in the same folder as this page,
+  // so once deployed on GitHub Pages this auto-resolves to the live form URL.
+  const targetUrl = new URL('index.html', window.location.href).href;
+  document.getElementById('urlLabel').textContent = targetUrl;
+  new QRCode(document.getElementById('qrcode'), {
+    text: targetUrl,
+    width: 260,
+    height: 260,
+    colorDark: "#111111",
+    colorLight: "#ffffff"
+  });
+</script>
+</body>
+</html>
